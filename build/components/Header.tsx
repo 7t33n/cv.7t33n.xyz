@@ -13,6 +13,61 @@ export function Header({ title }: HeaderProps) {
         </div>
 
         <div class="header__right">
+          <input
+            class="header__theme-radio"
+            type="radio"
+            name="theme"
+            value="auto"
+            id="theme-auto"
+            checked
+          />
+          <input
+            class="header__theme-radio"
+            type="radio"
+            name="theme"
+            value="light"
+            id="theme-light"
+          />
+          <input
+            class="header__theme-radio"
+            type="radio"
+            name="theme"
+            value="dark"
+            id="theme-dark"
+          />
+          <details class="header__theme">
+            <summary class="header__theme-toggle" aria-label="Theme selector">
+              <svg
+                class="header__theme-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="8" r="6.5" stroke="currentColor" />
+                <path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" />
+              </svg>
+            </summary>
+            <div class="header__theme-panel">
+              <label
+                class="header__theme-option header__theme-option--auto"
+                for="theme-auto"
+              >
+                Auto
+              </label>
+              <label
+                class="header__theme-option header__theme-option--light"
+                for="theme-light"
+              >
+                Light
+              </label>
+              <label
+                class="header__theme-option header__theme-option--dark"
+                for="theme-dark"
+              >
+                Dark
+              </label>
+            </div>
+          </details>
           <nav class="header__lang" aria-label="Language selector">
             <a
               class="header__lang-item"
