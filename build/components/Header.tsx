@@ -20,6 +20,7 @@ export function Header({ title }: HeaderProps) {
             value="auto"
             id="theme-auto"
             checked
+            aria-label="Theme: Auto"
           />
           <input
             class="header__theme-radio"
@@ -27,6 +28,7 @@ export function Header({ title }: HeaderProps) {
             name="theme"
             value="light"
             id="theme-light"
+            aria-label="Theme: Light"
           />
           <input
             class="header__theme-radio"
@@ -34,6 +36,7 @@ export function Header({ title }: HeaderProps) {
             name="theme"
             value="dark"
             id="theme-dark"
+            aria-label="Theme: Dark"
           />
           <details class="header__theme">
             <summary class="header__theme-toggle" aria-label="Theme selector">
