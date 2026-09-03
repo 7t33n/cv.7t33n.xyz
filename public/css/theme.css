@@ -1,0 +1,33 @@
+/* theme.css - zero-JS theme cascade: OS dark, radio override, print pin. */
+/* Default light comes from light-dark() tokens in style.css; only color-scheme flips here. */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+/* Manual override: hidden radios in Header; :has() scoping only, no sibling order. */
+html:has(input[name="theme"][value="light"]:checked) { color-scheme: light; } html:has(input[name="theme"][value="light"]:checked) .header__theme-option--light { color: var(--accent); }
+html:has(input[name="theme"][value="dark"]:checked) { color-scheme: dark; } html:has(input[name="theme"][value="dark"]:checked) .header__theme-option--dark { color: var(--accent); }
+html:has(input[name="theme"][value="auto"]:checked) { color-scheme: light dark; } html:has(input[name="theme"][value="auto"]:checked) .header__theme-option--auto { color: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .header,
+  .footer,
+  blockquote,
+  .header__theme-panel {
+    transition:
+      background-color 240ms ease,
+      color 240ms ease,
+      border-color 240ms ease;
+  }
+}
+
+/* Inlined without media attr: pins print light even before external print.css loads. */
+@media print {
+  :root {
+    color-scheme: light !important;
+  }
+}
