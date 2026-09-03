@@ -1,9 +1,10 @@
 @media print {
     :root {
-        --accent: #2563eb;
-        --ink: #1a1a1a;
-        --muted: #555;
-        --line: #d4d4d4;
+        color-scheme: light;
+        --p-accent: oklch(50% 0.2 260);
+        --p-ink: oklch(25% 0.02 250);
+        --p-muted: oklch(45% 0.02 250);
+        --p-line: oklch(85% 0.01 250);
     }
 
     * {
@@ -36,7 +37,7 @@
             "Helvetica Neue", Arial, sans-serif;
         font-size: 10pt;
         line-height: 1.4;
-        color: var(--ink);
+        color: var(--p-ink);
         background: #fff !important;
         margin: 0;
         padding: 0;
@@ -47,7 +48,7 @@
         max-width: 100%;
         margin: 0;
         padding: 0;
-        color: var(--ink) !important;
+        color: var(--p-ink) !important;
     }
 
     /* Name */
@@ -55,22 +56,22 @@
         font-size: 24pt;
         font-weight: 700;
         letter-spacing: -0.01em;
-        color: var(--accent) !important;
+        color: var(--p-accent) !important;
         margin: 0 0 6pt 0;
         padding: 0;
         border: none;
     }
 
-    /* Section headings */
+    /* Section headings — mirrors the screen H2 treatment */
     h2 {
         font-size: 11pt;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: var(--accent) !important;
+        color: var(--p-accent) !important;
         margin: 14pt 0 6pt 0;
         padding-bottom: 3pt;
-        border-bottom: 1px solid var(--line);
+        border-bottom: 1px solid var(--p-line);
         break-after: avoid;
         page-break-after: avoid;
     }
@@ -79,7 +80,7 @@
     h3 {
         font-size: 11pt;
         font-weight: 700;
-        color: var(--ink) !important;
+        color: var(--p-ink) !important;
         margin: 9pt 0 1pt 0;
         break-after: avoid;
         page-break-after: avoid;
@@ -88,7 +89,7 @@
     h3 em {
         font-weight: 400;
         font-style: italic;
-        color: var(--muted) !important;
+        color: var(--p-muted) !important;
         font-size: 10pt;
     }
 
@@ -96,40 +97,42 @@
         margin: 3pt 0;
         orphans: 3;
         widows: 3;
-        color: var(--ink) !important;
+        color: var(--p-ink) !important;
     }
 
     /* Role + date line directly under a job title */
     h3 + p {
         margin-top: 0;
-        color: var(--muted) !important;
+        color: var(--p-muted) !important;
     }
 
     h3 + p strong {
-        color: var(--ink) !important;
+        color: var(--p-ink) !important;
     }
 
     h3 + p em {
         font-style: italic;
-        color: var(--muted) !important;
+        color: var(--p-muted) !important;
     }
 
     strong,
     b {
         font-weight: 700;
-        color: var(--ink) !important;
+        color: var(--p-ink) !important;
     }
 
     em,
     i {
         font-style: italic;
-        color: var(--ink) !important;
+        color: var(--p-ink) !important;
     }
 
-    /* Links: keep them clickable and accent-colored, no redundant URL text */
+    /* Links: accent + underline, mirroring the screen link treatment */
     a {
-        color: var(--accent) !important;
-        text-decoration: none;
+        color: var(--p-accent) !important;
+        text-decoration: underline;
+        text-decoration-color: var(--p-accent);
+        text-underline-offset: 0.15em;
         word-break: break-word;
     }
 
@@ -141,7 +144,7 @@
 
     li {
         margin: 2pt 0;
-        color: var(--ink) !important;
+        color: var(--p-ink) !important;
         break-inside: avoid;
         page-break-inside: avoid;
     }
@@ -150,8 +153,8 @@
     blockquote {
         margin: 6pt 0;
         padding: 2pt 0 2pt 10pt;
-        border-left: 2.5px solid var(--accent);
-        color: var(--muted) !important;
+        border-left: 2.5px solid var(--p-accent);
+        color: var(--p-muted) !important;
         font-style: italic;
         break-inside: avoid;
         page-break-inside: avoid;
@@ -159,7 +162,7 @@
 
     blockquote p {
         margin: 0;
-        color: var(--muted) !important;
+        color: var(--p-muted) !important;
     }
 
     /* Section separators are redundant with h2 borders */
